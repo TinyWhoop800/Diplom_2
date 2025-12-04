@@ -1,6 +1,7 @@
 import allure
 import pytest
 from data.test_data import ErrorMessages
+from helpers.data_generator import DataGenerator
 
 
 @allure.epic("Stellar Burgers API")
@@ -81,8 +82,9 @@ class TestUserLogin:
 
     @allure.title("Вход с неверным email и паролем")
     @allure.description("Тест проверяет ошибку при авторизации с неверными email и паролем")
-    def test_login_with_invalid_email_and_password_fails(self, api_client, data_generator):
+    def test_login_with_invalid_email_and_password_fails(self, api_client):
         with allure.step("Сгенерировать полностью невалидные учетные данные"):
+            data_generator = DataGenerator()
             invalid_credentials = data_generator.generate_invalid_credentials()
 
         with allure.step("Выполнить попытку авторизации"):

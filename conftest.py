@@ -8,21 +8,16 @@ def api_client():
     """Фикстура для API клиента"""
     return ApiClient()
 
-
 @pytest.fixture
-def data_generator():
-    """Фикстура для генератора данных"""
-    return DataGenerator()
-
-
-@pytest.fixture
-def setup_user(api_client, data_generator):
+def setup_user(api_client):
     """Фикстура для создания пользователя с автоматическим удалением после теста"""
     created_users = []
 
     def _create_user(user_data=None):
         """Создает пользователя и возвращает данные"""
+
         if user_data is None:
+            data_generator = DataGenerator()
             user_data = data_generator.generate_user_data()
 
         response, status_code = api_client.create_user(user_data)
@@ -63,5 +58,4 @@ def valid_ingredients(api_client):
 
     # Берем ID первых 2 валидных ингредиентов
     ingredients = [ingredient["_id"] for ingredient in data["data"][:2]]
-    print(f"Используем ингредиенты: {ingredients}")
     return ingredients
